@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IndCRM Pro — Customer Relationship Management</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <span class="logo-icon">⚡</span>
+      <span class="logo-text">IndCRM <strong>Pro</strong></span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active">
+        <span class="nav-icon">🏠</span> Dashboard
+      </a>
+      <a href="#" class="nav-item">
+        <span class="nav-icon">👥</span> Contacts
+      </a>
+      <a href="#" class="nav-item">
+        <span class="nav-icon">💼</span> Deals
+      </a>
+      <a href="#" class="nav-item">
+        <span class="nav-icon">✅</span> Tasks
+      </a>
+      <a href="#" class="nav-item">
+        <span class="nav-icon">📊</span> Reports
+      </a>
+      <a href="#" class="nav-item">
+        <span class="nav-icon">📧</span> Email
+      </a>
+      <a href="#" class="nav-item">
+        <span class="nav-icon">⚙️</span> Settings
+      </a>
+    </nav>
+    <div class="sidebar-user">
+      <div class="user-avatar">AS</div>
+      <div class="user-info">
+        <div class="user-name">Anmol Singh</div>
+        <div class="user-role">Admin</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main content -->
+  <div class="main-wrapper">
+    <!-- Top bar -->
+    <header class="topbar">
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle sidebar">&#9776;</button>
+      <div class="topbar-search">
+        <input type="search" placeholder="Search contacts, deals, tasks…" aria-label="Search" />
+      </div>
+      <div class="topbar-actions">
+        <button class="btn-icon" aria-label="Notifications">
+          🔔 <span class="badge">3</span>
+        </button>
+        <button class="btn-primary" id="newDealBtn">+ New Deal</button>
+      </div>
+    </header>
+
+    <!-- Page content -->
+    <main class="content">
+      <div class="page-header">
+        <h1>Dashboard</h1>
+        <p class="page-subtitle">Welcome back, Anmol! Here's what's happening today.</p>
+      </div>
+
+      <!-- KPI cards -->
+      <section class="kpi-grid" aria-label="Key Performance Indicators">
+        <div class="kpi-card">
+          <div class="kpi-icon kpi-icon--blue">👥</div>
+          <div class="kpi-body">
+            <div class="kpi-value" id="kpiContacts">2,847</div>
+            <div class="kpi-label">Total Contacts</div>
+            <div class="kpi-trend kpi-trend--up">▲ 12% this month</div>
+          </div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon kpi-icon--green">💼</div>
+          <div class="kpi-body">
+            <div class="kpi-value" id="kpiDeals">₹48.6L</div>
+            <div class="kpi-label">Pipeline Value</div>
+            <div class="kpi-trend kpi-trend--up">▲ 8% this month</div>
+          </div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon kpi-icon--orange">✅</div>
+          <div class="kpi-body">
+            <div class="kpi-value" id="kpiTasks">34</div>
+            <div class="kpi-label">Open Tasks</div>
+            <div class="kpi-trend kpi-trend--down">▼ 5 due today</div>
+          </div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon kpi-icon--purple">📈</div>
+          <div class="kpi-body">
+            <div class="kpi-value" id="kpiRevenue">₹12.3L</div>
+            <div class="kpi-label">Revenue (MTD)</div>
+            <div class="kpi-trend kpi-trend--up">▲ 23% vs last month</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Middle section -->
+      <section class="middle-grid">
+        <!-- Deal pipeline -->
+        <div class="card">
+          <div class="card-header">
+            <h2>Deal Pipeline</h2>
+            <a href="#" class="card-link">View all →</a>
+          </div>
+          <div class="pipeline">
+            <div class="pipeline-stage">
+              <div class="stage-label">Lead</div>
+              <div class="stage-bar-wrap">
+                <div class="stage-bar" style="width:85%;" data-value="85"></div>
+              </div>
+              <div class="stage-value">₹8.4L</div>
+            </div>
+            <div class="pipeline-stage">
+              <div class="stage-label">Qualified</div>
+              <div class="stage-bar-wrap">
+                <div class="stage-bar" style="width:62%;" data-value="62"></div>
+              </div>
+              <div class="stage-value">₹15.2L</div>
+            </div>
+            <div class="pipeline-stage">
+              <div class="stage-label">Proposal</div>
+              <div class="stage-bar-wrap">
+                <div class="stage-bar" style="width:45%;" data-value="45"></div>
+              </div>
+              <div class="stage-value">₹11.7L</div>
+            </div>
+            <div class="pipeline-stage">
+              <div class="stage-label">Negotiation</div>
+              <div class="stage-bar-wrap">
+                <div class="stage-bar" style="width:28%;" data-value="28"></div>
+              </div>
+              <div class="stage-value">₹9.1L</div>
+            </div>
+            <div class="pipeline-stage">
+              <div class="stage-label">Closed Won</div>
+              <div class="stage-bar-wrap">
+                <div class="stage-bar stage-bar--won" style="width:55%;" data-value="55"></div>
+              </div>
+              <div class="stage-value">₹12.3L</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent activity -->
+        <div class="card">
+          <div class="card-header">
+            <h2>Recent Activity</h2>
+            <a href="#" class="card-link">View all →</a>
+          </div>
+          <ul class="activity-list">
+            <li class="activity-item">
+              <div class="activity-avatar activity-avatar--blue">RK</div>
+              <div class="activity-body">
+                <div class="activity-title">Rahul Kumar moved deal to <strong>Negotiation</strong></div>
+                <div class="activity-time">2 min ago</div>
+              </div>
+            </li>
+            <li class="activity-item">
+              <div class="activity-avatar activity-avatar--green">PS</div>
+              <div class="activity-body">
+                <div class="activity-title">Priya Sharma added new contact <strong>Tech Solutions Ltd</strong></div>
+                <div class="activity-time">18 min ago</div>
+              </div>
+            </li>
+            <li class="activity-item">
+              <div class="activity-avatar activity-avatar--orange">AM</div>
+              <div class="activity-body">
+                <div class="activity-title">Aditya Mehta closed deal <strong>₹2.4L — ABC Corp</strong></div>
+                <div class="activity-time">1 hr ago</div>
+              </div>
+            </li>
+            <li class="activity-item">
+              <div class="activity-avatar activity-avatar--purple">SG</div>
+              <div class="activity-body">
+                <div class="activity-title">Sneha Gupta scheduled follow-up with <strong>XYZ Enterprises</strong></div>
+                <div class="activity-time">3 hr ago</div>
+              </div>
+            </li>
+            <li class="activity-item">
+              <div class="activity-avatar activity-avatar--blue">MV</div>
+              <div class="activity-body">
+                <div class="activity-title">Mohan Verma sent proposal to <strong>Global Traders</strong></div>
+                <div class="activity-time">5 hr ago</div>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Bottom section -->
+      <section class="bottom-grid">
+        <!-- Upcoming tasks -->
+        <div class="card">
+          <div class="card-header">
+            <h2>Upcoming Tasks</h2>
+            <button class="btn-sm" id="addTaskBtn">+ Add Task</button>
+          </div>
+          <ul class="task-list">
+            <li class="task-item task-item--urgent">
+              <input type="checkbox" id="task1" />
+              <label for="task1">
+                <span class="task-title">Follow up with Raj Industries</span>
+                <span class="task-due task-due--urgent">Due today</span>
+              </label>
+            </li>
+            <li class="task-item">
+              <input type="checkbox" id="task2" />
+              <label for="task2">
+                <span class="task-title">Send contract to Sunrise Exports</span>
+                <span class="task-due">Tomorrow</span>
+              </label>
+            </li>
+            <li class="task-item">
+              <input type="checkbox" id="task3" />
+              <label for="task3">
+                <span class="task-title">Quarterly review call — Pinnacle Ltd</span>
+                <span class="task-due">Mar 5</span>
+              </label>
+            </li>
+            <li class="task-item">
+              <input type="checkbox" id="task4" />
+              <label for="task4">
+                <span class="task-title">Update proposal for Delta Constructions</span>
+                <span class="task-due">Mar 6</span>
+              </label>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Top contacts -->
+        <div class="card">
+          <div class="card-header">
+            <h2>Top Contacts</h2>
+            <a href="#" class="card-link">View all →</a>
+          </div>
+          <ul class="contact-list">
+            <li class="contact-item">
+              <div class="contact-avatar">RI</div>
+              <div class="contact-info">
+                <div class="contact-name">Raj Industries</div>
+                <div class="contact-meta">Manufacturing · ₹18.5L pipeline</div>
+              </div>
+              <span class="contact-status contact-status--hot">Hot</span>
+            </li>
+            <li class="contact-item">
+              <div class="contact-avatar">SE</div>
+              <div class="contact-info">
+                <div class="contact-name">Sunrise Exports</div>
+                <div class="contact-meta">Trade · ₹14.2L pipeline</div>
+              </div>
+              <span class="contact-status contact-status--warm">Warm</span>
+            </li>
+            <li class="contact-item">
+              <div class="contact-avatar">PL</div>
+              <div class="contact-info">
+                <div class="contact-name">Pinnacle Ltd</div>
+                <div class="contact-meta">IT Services · ₹9.8L pipeline</div>
+              </div>
+              <span class="contact-status contact-status--warm">Warm</span>
+            </li>
+            <li class="contact-item">
+              <div class="contact-avatar">DC</div>
+              <div class="contact-info">
+                <div class="contact-name">Delta Constructions</div>
+                <div class="contact-meta">Real Estate · ₹7.3L pipeline</div>
+              </div>
+              <span class="contact-status contact-status--cold">Cold</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
